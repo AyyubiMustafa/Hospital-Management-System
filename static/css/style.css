@@ -1,0 +1,209 @@
+/* Hospital Management System — custom theme (Bootstrap 5 on top) */
+
+:root {
+  --hms-teal: #0f766e;
+  --hms-teal-dark: #115e59;
+  --hms-bg: #f1f5f4;
+  --hms-card-border: #dbe5e3;
+}
+
+body {
+  background: var(--hms-bg);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- navbar ---------- */
+.bg-hms {
+  background: linear-gradient(90deg, var(--hms-teal-dark), var(--hms-teal));
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.brand-cross {
+  display: inline-block;
+  background: #fff;
+  color: var(--hms-teal);
+  width: 30px;
+  height: 30px;
+  line-height: 28px;
+  text-align: center;
+  border-radius: 8px;
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+/* ---------- login ---------- */
+.login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #e0f2f1 0%, #f1f5f4 60%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid var(--hms-card-border);
+  border-radius: 16px;
+}
+
+.login-logo {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  background: var(--hms-teal);
+  color: #fff;
+  font-size: 34px;
+  line-height: 62px;
+  border-radius: 50%;
+}
+
+/* ---------- buttons / nav ---------- */
+.btn-primary {
+  background: var(--hms-teal);
+  border-color: var(--hms-teal);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: var(--hms-teal-dark);
+  border-color: var(--hms-teal-dark);
+}
+
+.nav-pills .nav-link {
+  color: var(--hms-teal-dark);
+  font-weight: 600;
+}
+
+.nav-pills .nav-link.active {
+  background: var(--hms-teal);
+}
+
+/* ---------- cards & tables ---------- */
+.card {
+  border: 1px solid var(--hms-card-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.card-header {
+  background: #fff;
+  font-weight: 700;
+  color: var(--hms-teal-dark);
+  border-bottom: 1px solid var(--hms-card-border);
+}
+
+.stat-card .stat-label {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #64748b;
+}
+
+.stat-card .stat-value {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--hms-teal-dark);
+  line-height: 1.2;
+}
+
+.table thead th {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #64748b;
+  border-bottom: 2px solid var(--hms-card-border);
+}
+
+/* ---------- room cards ---------- */
+.room-card {
+  border-left: 5px solid #22c55e;
+}
+
+.room-card.occupied {
+  border-left-color: #f59e0b;
+}
+
+.room-card .room-id {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--hms-teal-dark);
+}
+
+/* ---------- disease chips ---------- */
+.chip {
+  display: inline-block;
+  background: #ccfbf1;
+  color: #115e59;
+  border: 1px solid #99f6e4;
+  border-radius: 999px;
+  padding: 2px 10px;
+  margin: 0 4px 4px 0;
+  font-size: 13px;
+}
+
+.chip button {
+  border: none;
+  background: none;
+  color: #115e59;
+  font-weight: 700;
+  margin-left: 4px;
+  padding: 0;
+  line-height: 1;
+}
+
+/* ---------- doctor choice (appointment booking) ---------- */
+.doctor-choice {
+  display: block;
+  border: 1px solid var(--hms-card-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.doctor-choice:hover {
+  border-color: var(--hms-teal);
+}
+
+.doctor-choice input {
+  margin-right: 8px;
+}
+
+/* ---------- bill ---------- */
+.bill-card {
+  border-top: 5px solid var(--hms-teal);
+}
+
+.bill-total {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--hms-teal-dark);
+}
+
+/* ---------- print: only the bill ---------- */
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .no-print,
+  .navbar,
+  #mainTabs,
+  #alertBox {
+    display: none !important;
+  }
+
+  #appView .container-fluid {
+    padding: 0;
+  }
+
+  .view {
+    display: block !important;
+  }
+}
